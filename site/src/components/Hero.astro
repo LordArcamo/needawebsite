@@ -1,0 +1,31 @@
+---
+import { brief, phoneHref, tradeNoun, primaryCity } from "../data/brief";
+
+const headline = brief.copy?.heroHeadline ?? `${primaryCity}'s Trusted ${tradeNoun}`;
+const sub =
+  brief.copy?.heroSubhead ??
+  `${brief.business.services.slice(0, 3).join(" · ")} — and more. ${brief.business.reviewSummary ?? ""}`.trim();
+const hero = brief.business.photos[0];
+---
+
+<section class="hero">
+  <div class:list={["container", "hero-inner", { center: !hero }]}>
+    <div class="hero-copy">
+      <p class="eyebrow">{brief.business.tone}</p>
+      <h1>{headline}</h1>
+      <p class="lead">{sub}</p>
+      <div class="hero-cta">
+        {brief.business.phone && (
+          <a class="btn btn--call lg" href={phoneHref}>Call {brief.business.phone}</a>
+        )}
+        <a class="btn btn--ghost lg" href="/contact">Request a quote</a>
+      </div>
+      {brief.business.hours && <p class="hero-hours">{brief.business.hours}</p>}
+    </div>
+    {hero && (
+      <div class="hero-media">
+        <img src={hero} alt={`${brief.business.name}`} width="1200" height="800" loading="eager" />
+      </div>
+    )}
+  </div>
+</section>

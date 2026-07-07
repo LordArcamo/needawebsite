@@ -1,0 +1,195 @@
+{
+  "business": {
+    "name": "Golden State Air & Heat",
+    "trade": "hvac",
+    "services": [
+      "Emergency AC Repair",
+      "Ductless Mini-Splits",
+      "Heating Tune-Ups"
+    ],
+    "serviceArea": [
+      "Long Beach CA",
+      "Lakewood CA",
+      "Signal Hill CA"
+    ],
+    "hours": "24/7 — emergency service any time",
+    "phone": "(562) 555-0188",
+    "address": "412 Harbor Ave, Long Beach, CA",
+    "photos": [
+      "/photos/golden-state-air-heat-long-beach-ca-u0.jpg",
+      "/photos/golden-state-air-heat-long-beach-ca-u1.jpg",
+      "/photos/golden-state-air-heat-long-beach-ca-u2.jpg"
+    ],
+    "tone": "trustworthy, fast-response, local expert"
+  },
+  "seo": {
+    "primaryKeywords": [
+      "ac repair Long Beach CA",
+      "hvac contractor Long Beach CA",
+      "air conditioning installation Long Beach CA",
+      "furnace repair Long Beach CA",
+      "emergency ac repair Long Beach CA"
+    ],
+    "serviceAreaPages": [
+      {
+        "service": "Emergency AC Repair",
+        "city": "Long Beach CA",
+        "slug": "emergency-ac-repair-long-beach-ca",
+        "title": "Emergency AC Repair in Long Beach CA"
+      },
+      {
+        "service": "Emergency AC Repair",
+        "city": "Lakewood CA",
+        "slug": "emergency-ac-repair-lakewood-ca",
+        "title": "Emergency AC Repair in Lakewood CA"
+      },
+      {
+        "service": "Emergency AC Repair",
+        "city": "Signal Hill CA",
+        "slug": "emergency-ac-repair-signal-hill-ca",
+        "title": "Emergency AC Repair in Signal Hill CA"
+      },
+      {
+        "service": "Ductless Mini-Splits",
+        "city": "Long Beach CA",
+        "slug": "ductless-mini-splits-long-beach-ca",
+        "title": "Ductless Mini-Splits in Long Beach CA"
+      },
+      {
+        "service": "Ductless Mini-Splits",
+        "city": "Lakewood CA",
+        "slug": "ductless-mini-splits-lakewood-ca",
+        "title": "Ductless Mini-Splits in Lakewood CA"
+      },
+      {
+        "service": "Ductless Mini-Splits",
+        "city": "Signal Hill CA",
+        "slug": "ductless-mini-splits-signal-hill-ca",
+        "title": "Ductless Mini-Splits in Signal Hill CA"
+      },
+      {
+        "service": "Heating Tune-Ups",
+        "city": "Long Beach CA",
+        "slug": "heating-tune-ups-long-beach-ca",
+        "title": "Heating Tune-Ups in Long Beach CA"
+      },
+      {
+        "service": "Heating Tune-Ups",
+        "city": "Lakewood CA",
+        "slug": "heating-tune-ups-lakewood-ca",
+        "title": "Heating Tune-Ups in Lakewood CA"
+      },
+      {
+        "service": "Heating Tune-Ups",
+        "city": "Signal Hill CA",
+        "slug": "heating-tune-ups-signal-hill-ca",
+        "title": "Heating Tune-Ups in Signal Hill CA"
+      }
+    ],
+    "blogTopics": [
+      "How often should you really change your HVAC filter?",
+      "5 signs your AC needs repair before summer hits",
+      "Furnace vs. heat pump: which is right for your home?",
+      "What does an HVAC tune-up actually include?"
+    ]
+  },
+  "site": {
+    "pages": [
+      "Home",
+      "Services",
+      "Service Areas",
+      "About",
+      "Reviews",
+      "Contact"
+    ],
+    "theme": "cool-blue"
+  },
+  "copy": {
+    "about": "Golden State Air & Heat started in a Long Beach garage in 2003 with one van and a promise: show up when we say we will.\n\nTwenty years later we are still family-run, still answering our own phones, and still fixing AC the same day you call — because in a heat wave, tomorrow is too late."
+  },
+  "sitePlan": {
+    "home": [
+      {
+        "type": "hero",
+        "variant": "banner"
+      },
+      {
+        "type": "emergencyBanner"
+      },
+      {
+        "type": "services",
+        "variant": "list",
+        "heading": "Our Services"
+      },
+      {
+        "type": "whyUs",
+        "heading": "Why Long Beach CA calls Golden State Air & Heat",
+        "items": [
+          {
+            "title": "Family-owned since 2003",
+            "text": ""
+          },
+          {
+            "title": "Flat-rate pricing",
+            "text": ""
+          },
+          {
+            "title": "We answer our own phones",
+            "text": ""
+          },
+          {
+            "title": "24/7 emergency AC repair",
+            "text": ""
+          },
+          {
+            "title": "Same-day service",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "type": "story",
+        "heading": "The Golden State Air & Heat story",
+        "body": "Golden State Air & Heat started in a Long Beach garage in 2003 with one van and a promise: show up when we say we will.\n\nTwenty years later we are still family-run, still answering our own phones, and still fixing AC the same day you call — because in a heat wave, tomorrow is too late."
+      },
+      {
+        "type": "financing",
+        "heading": "Financing & guarantees",
+        "body": "0% financing for 12 months and a 10-year parts warranty on new installs"
+      },
+      {
+        "type": "gallery",
+        "heading": "Our work"
+      },
+      {
+        "type": "serviceAreas",
+        "heading": "Areas We Serve"
+      },
+      {
+        "type": "faq",
+        "heading": "Common questions",
+        "items": [
+          {
+            "title": "What are your hours?",
+            "text": "24/7 — emergency service any time"
+          },
+          {
+            "title": "Do you offer emergency service?",
+            "text": "Yes — Golden State Air & Heat is available for emergencies. Call (562) 555-0188 any time."
+          },
+          {
+            "title": "Do you offer financing or warranties?",
+            "text": "0% financing for 12 months and a 10-year parts warranty on new installs"
+          },
+          {
+            "title": "Do you serve my area?",
+            "text": "We serve Long Beach CA, Lakewood CA, Signal Hill CA and nearby neighborhoods. If you're close, call us — we'll tell you straight."
+          }
+        ]
+      },
+      {
+        "type": "ctaBand"
+      }
+    ]
+  }
+}

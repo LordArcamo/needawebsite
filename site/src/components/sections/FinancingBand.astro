@@ -1,0 +1,18 @@
+---
+import type { SiteSection } from "../../types";
+
+interface Props {
+  section: SiteSection;
+}
+const { section } = Astro.props;
+---
+
+{section.body && (
+  <section class="band">
+    <div class="container band-inner">
+      <p class="eyebrow">{section.heading ?? "Financing & guarantees"}</p>
+      <p class="band-big">{section.body}</p>
+      <a class="btn btn--ghost" href="/contact">Ask about financing</a>
+    </div>
+  </section>
+)}

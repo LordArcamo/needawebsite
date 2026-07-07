@@ -1,0 +1,24 @@
+---
+import { brief, phoneHref } from "../data/brief";
+
+const nav = [
+  { href: "/", label: "Home" },
+  { href: "/services", label: "Services" },
+  { href: "/areas", label: "Service Areas" },
+  { href: "/about", label: "About" },
+  { href: "/reviews", label: "Reviews" },
+  { href: "/contact", label: "Contact" },
+];
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/">{brief.business.name}</a>
+    <nav class="nav">
+      {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+    {brief.business.phone && (
+      <a class="btn btn--call" href={phoneHref}>{brief.business.phone}</a>
+    )}
+  </div>
+</header>

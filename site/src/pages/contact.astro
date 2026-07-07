@@ -1,0 +1,42 @@
+---
+import Base from "../layouts/Base.astro";
+import { brief, phoneHref } from "../data/brief";
+---
+
+<Base title={`Contact | ${brief.business.name}`}>
+  <section class="section page-head">
+    <div class="container">
+      <h1>Contact {brief.business.name}</h1>
+      <p class="lead">Tell us what you need — we'll get right back to you.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container contact-grid">
+      <div class="prose">
+        {brief.business.phone && (
+          <p><strong>Phone:</strong> <a href={phoneHref}>{brief.business.phone}</a></p>
+        )}
+        {brief.business.hours && <p><strong>Hours:</strong> {brief.business.hours}</p>}
+        {brief.business.address && <p><strong>Address:</strong> {brief.business.address}</p>}
+        <p><strong>Service area:</strong> {brief.business.serviceArea.join(", ")}</p>
+      </div>
+      <form class="contact-form">
+        <label>Name<input type="text" name="name" required /></label>
+        <label>Phone<input type="tel" name="phone" required /></label>
+        <label>How can we help?<textarea name="message" rows="4"></textarea></label>
+        <button class="btn btn--call lg" type="submit">Request service</button>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<script>
+  document.addEventListener("submit", (e) => {
+    const form = e.target;
+    if (form instanceof HTMLFormElement && form.classList.contains("contact-form")) {
+      e.preventDefault();
+      form.reset();
+      alert("Thanks! This demo form is not wired up yet.");
+    }
+  });
+</script>

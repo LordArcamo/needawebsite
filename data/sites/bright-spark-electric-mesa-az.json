@@ -1,0 +1,134 @@
+{
+  "meta": {
+    "id": "bright-spark-electric-mesa-az",
+    "name": "Bright Spark Electric",
+    "city": "Mesa, AZ",
+    "trade": "electrical",
+    "theme": "amber",
+    "pageCount": 13,
+    "areaPages": 6,
+    "createdAt": "2026-07-04T06:25:36.332Z",
+    "updatedAt": "2026-07-04T06:25:36.332Z"
+  },
+  "summary": {
+    "name": "Bright Spark Electric",
+    "trade": "electrical",
+    "theme": "amber",
+    "services": [
+      "Electrical Repair",
+      "Panel Upgrades",
+      "EV Charger Installation",
+      "Lighting Installation",
+      "Wiring & Rewiring",
+      "Generator Installation"
+    ],
+    "serviceArea": [
+      "Mesa, AZ"
+    ],
+    "areaPages": 6,
+    "pageCount": 13,
+    "keywords": [
+      "electrician Mesa, AZ",
+      "emergency electrician Mesa, AZ",
+      "panel upgrade Mesa, AZ",
+      "ev charger installation Mesa, AZ",
+      "electrical repair Mesa, AZ"
+    ],
+    "blogTopics": [
+      "Signs your home needs an electrical panel upgrade",
+      "Is your home's wiring up to code?",
+      "What it really costs to install an EV charger",
+      "Why your breaker keeps tripping (and when to worry)"
+    ]
+  },
+  "brief": {
+    "business": {
+      "name": "Bright Spark Electric",
+      "trade": "electrical",
+      "services": [
+        "Electrical Repair",
+        "Panel Upgrades",
+        "EV Charger Installation",
+        "Lighting Installation",
+        "Wiring & Rewiring",
+        "Generator Installation"
+      ],
+      "serviceArea": [
+        "Mesa, AZ"
+      ],
+      "hours": "Mon–Sat 7:00 AM – 7:00 PM",
+      "phone": "(512) 555-0142",
+      "address": "123 Main St, Mesa, AZ",
+      "photos": [
+        "https://picsum.photos/seed/nws-team/1200/800",
+        "https://picsum.photos/seed/nws-truck/1200/800"
+      ],
+      "reviewSummary": "Rated 4.8/5 across 126 Google reviews — customers consistently praise fast response and fair, upfront pricing.",
+      "tone": "safety-first, certified, dependable"
+    },
+    "seo": {
+      "primaryKeywords": [
+        "electrician Mesa, AZ",
+        "emergency electrician Mesa, AZ",
+        "panel upgrade Mesa, AZ",
+        "ev charger installation Mesa, AZ",
+        "electrical repair Mesa, AZ"
+      ],
+      "serviceAreaPages": [
+        {
+          "service": "Electrical Repair",
+          "city": "Mesa, AZ",
+          "slug": "electrical-repair-mesa-az",
+          "title": "Electrical Repair in Mesa, AZ"
+        },
+        {
+          "service": "Panel Upgrades",
+          "city": "Mesa, AZ",
+          "slug": "panel-upgrades-mesa-az",
+          "title": "Panel Upgrades in Mesa, AZ"
+        },
+        {
+          "service": "EV Charger Installation",
+          "city": "Mesa, AZ",
+          "slug": "ev-charger-installation-mesa-az",
+          "title": "EV Charger Installation in Mesa, AZ"
+        },
+        {
+          "service": "Lighting Installation",
+          "city": "Mesa, AZ",
+          "slug": "lighting-installation-mesa-az",
+          "title": "Lighting Installation in Mesa, AZ"
+        },
+        {
+          "service": "Wiring & Rewiring",
+          "city": "Mesa, AZ",
+          "slug": "wiring-rewiring-mesa-az",
+          "title": "Wiring & Rewiring in Mesa, AZ"
+        },
+        {
+          "service": "Generator Installation",
+          "city": "Mesa, AZ",
+          "slug": "generator-installation-mesa-az",
+          "title": "Generator Installation in Mesa, AZ"
+        }
+      ],
+      "blogTopics": [
+        "Signs your home needs an electrical panel upgrade",
+        "Is your home's wiring up to code?",
+        "What it really costs to install an EV charger",
+        "Why your breaker keeps tripping (and when to worry)"
+      ]
+    },
+    "site": {
+      "pages": [
+        "Home",
+        "Services",
+        "Service Areas",
+        "About",
+        "Reviews",
+        "Contact"
+      ],
+      "theme": "amber"
+    }
+  }
+}

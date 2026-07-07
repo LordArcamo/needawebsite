@@ -1,0 +1,20 @@
+---
+import { brief, primaryCity } from "../data/brief";
+const blurb = (s: string) =>
+  brief.copy?.serviceBlurbs?.[s] ??
+  `Professional ${s.toLowerCase()} in ${primaryCity}. Upfront pricing, fast scheduling, and workmanship you can rely on.`;
+---
+
+<section class="section">
+  <div class="container">
+    <h2>Our Services</h2>
+    <div class="grid">
+      {brief.business.services.map((s) => (
+        <article class="card">
+          <h3>{s}</h3>
+          <p>{blurb(s)}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>needawebsite.ai — your website, built by AI</title>
+    <style>
+      :root {
+        --brand: #6366f1;
+        --brand-dark: #4338ca;
+        --ink: #0f172a;
+        --muted: #64748b;
+        --line: #e2e8f0;
+        --bg: #f6f7fb;
+        --radius: 16px;
+        --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; font-family: var(--font); color: var(--ink); line-height: 1.6;
+        background: radial-gradient(1200px 600px at 50% -10%, #eef0ff 0%, var(--bg) 55%);
+        min-height: 100vh;
+      }
+      a { color: inherit; }
+      .wrap { max-width: 1080px; margin-inline: auto; padding: 1.25rem; }
+      .topbar { display: flex; align-items: center; gap: .6rem; font-weight: 800; letter-spacing: -.02em; font-size: 1.15rem; padding-top: .5rem; }
+      .topbar .spark { color: var(--brand); }
+
+      .hero { text-align: center; padding: clamp(2rem, 6vw, 4.5rem) 0 1.5rem; }
+      .hero h1 { font-size: clamp(2rem, 5.5vw, 3.4rem); letter-spacing: -.03em; line-height: 1.08; margin: 0 0 .6rem; }
+      .hero h1 .grad { background: linear-gradient(90deg, var(--brand), #a855f7); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .hero p { font-size: 1.2rem; color: var(--muted); max-width: 40ch; margin: 0 auto; }
+
+      .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 30px 60px -40px rgba(30,27,75,.45); }
+      .panel { max-width: 640px; margin: 1.8rem auto 0; padding: 1.6rem; }
+      .field-row { display: grid; grid-template-columns: 1.3fr 1fr; gap: .8rem; }
+      label { display: block; font-weight: 600; font-size: .85rem; margin-bottom: .3rem; color: #334155; }
+      input { width: 100%; font: inherit; padding: .85rem .9rem; border: 1px solid var(--line); border-radius: 11px; background: #fff; }
+      input:focus { outline: 2px solid var(--brand); outline-offset: 1px; border-color: transparent; }
+      textarea, select { width: 100%; font: inherit; padding: .8rem .9rem; border: 1px solid var(--line); border-radius: 11px; background: #fff; color: var(--ink); }
+      textarea { resize: vertical; }
+      textarea:focus, select:focus { outline: 2px solid var(--brand); outline-offset: 1px; border-color: transparent; }
+      /* wizard */
+      .wstep { display: none; }
+      .wstep.active { display: grid; gap: .95rem; animation: stepIn .25s ease; }
+      .wstep > label { display: grid; gap: .3rem; }
+      @keyframes stepIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: none; } }
+      .wizard-progress { display: flex; gap: .4rem; margin-bottom: 1.25rem; }
+      .wp-item { flex: 1; font-size: .7rem; font-weight: 700; color: var(--muted); text-align: center; letter-spacing: .02em; }
+      .wp-bar { height: 4px; border-radius: 999px; background: var(--line); margin-bottom: .35rem; transition: background .2s ease; }
+      .wp-item.done .wp-bar { background: var(--brand); opacity: .4; }
+      .wp-item.active .wp-bar { background: var(--brand); }
+      .wp-item.active { color: var(--brand-dark); }
+      .wizard-nav { display: flex; align-items: center; gap: .7rem; margin-top: 1.3rem; }
+      .wizard-nav .btn { margin-top: 0; width: auto; }
+      .wizard-nav .btn.grow { flex: 1; }
+      .whint { color: var(--muted); font-size: .78rem; margin-left: auto; padding-right: .3rem; }
+      .quick-build { display: block; margin: .9rem auto 0; background: none; border: none; color: var(--brand-dark); font: inherit; font-size: .88rem; font-weight: 600; cursor: pointer; }
+      .quick-build:hover { text-decoration: underline; }
+      .review { display: grid; gap: .5rem; }
+      .review-row { display: flex; gap: .8rem; justify-content: space-between; border-bottom: 1px dashed var(--line); padding-bottom: .5rem; font-size: .92rem; }
+      .review-row b { color: #334155; font-weight: 600; flex: 0 0 auto; }
+      .review-row span { text-align: right; color: var(--muted); overflow-wrap: anywhere; }
+      .hint { color: var(--muted); font-weight: 400; font-size: .8rem; }
+      input[type="file"] { padding: .6rem .7rem; }
+      .photo-previews { display: flex; gap: .55rem; flex-wrap: wrap; }
+      .photo-previews:empty { display: none; }
+      .photo-thumb { position: relative; }
+      .photo-thumb img { width: 74px; height: 74px; object-fit: cover; border-radius: 9px; border: 1px solid var(--line); display: block; }
+      .photo-x { position: absolute; top: -7px; right: -7px; width: 21px; height: 21px; background: #fff; border: 1px solid var(--line); border-radius: 999px; font: inherit; font-size: .8rem; line-height: 1; cursor: pointer; display: grid; place-items: center; padding: 0; }
+      .photo-x:hover { color: #b91c1c; border-color: #fecaca; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: .5rem; width: 100%;
+        margin-top: 1rem; padding: 1rem 1.2rem; font: inherit; font-weight: 700; font-size: 1.05rem;
+        color: #fff; background: var(--brand); border: none; border-radius: 999px; cursor: pointer;
+        box-shadow: 0 10px 24px -10px var(--brand); transition: background .15s ease, transform .08s ease;
+      }
+      .btn:hover { background: var(--brand-dark); transform: translateY(-1px); }
+      .btn.secondary { background: #fff; color: var(--brand-dark); border: 2px solid var(--brand); box-shadow: none; width: auto; margin: 0; padding: .7rem 1.1rem; font-size: .95rem; }
+      .chips { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin-top: 1.1rem; }
+      .chip { font-size: .85rem; color: var(--muted); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: .4rem .8rem; cursor: pointer; transition: border-color .15s, color .15s; }
+      .chip:hover { border-color: var(--brand); color: var(--brand-dark); }
+      .chips-label { text-align: center; font-size: .8rem; color: var(--muted); margin-top: 1.3rem; }
+
+      /* saved-sites roster */
+      .roster { max-width: 640px; margin: 2.4rem auto 0; }
+      .roster h2 { font-size: 1rem; margin: 0 0 .7rem; display: flex; align-items: center; gap: .5rem; }
+      .roster .count { font-size: .75rem; color: var(--muted); font-weight: 600; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: .1rem .55rem; }
+      .site-card { display: flex; align-items: center; gap: .9rem; background: #fff; border: 1px solid var(--line); border-radius: 13px; padding: .8rem 1rem; margin-bottom: .6rem; transition: border-color .15s ease; }
+      .site-card:hover { border-color: var(--brand); }
+      .site-dot { width: 12px; height: 12px; border-radius: 999px; flex: 0 0 auto; }
+      .site-info { min-width: 0; }
+      .site-name { font-weight: 700; font-size: .98rem; }
+      .site-meta { color: var(--muted); font-size: .8rem; text-transform: capitalize; }
+      .site-actions { margin-left: auto; display: flex; align-items: center; gap: .45rem; flex: 0 0 auto; }
+      .btn-sm { padding: .45rem .85rem; font-size: .85rem; }
+      .site-del { background: none; border: none; color: var(--muted); font: inherit; font-size: 1.1rem; line-height: 1; cursor: pointer; padding: .35rem .5rem; border-radius: 8px; }
+      .site-del:hover { color: #b91c1c; background: #fef2f2; }
+
+      /* build console */
+      .steps { list-style: none; margin: .4rem 0 0; padding: 0; display: grid; gap: .85rem; }
+      .step { display: flex; align-items: center; gap: .8rem; color: var(--muted); transition: color .2s; }
+      .step .dot { width: 22px; height: 22px; border-radius: 999px; border: 2px solid var(--line); display: grid; place-items: center; font-size: .7rem; flex: 0 0 auto; transition: all .2s; }
+      .step.active { color: var(--ink); }
+      .step.active .dot { border-color: var(--brand); box-shadow: 0 0 0 4px #eef0ff; animation: pulse 1s infinite; }
+      .step.done { color: var(--ink); }
+      .step.done .dot { border-color: var(--brand); background: var(--brand); color: #fff; }
+      @keyframes pulse { 0%,100% { box-shadow: 0 0 0 4px #eef0ff; } 50% { box-shadow: 0 0 0 7px #e0e3ff; } }
+      .console-title { font-weight: 700; font-size: 1.1rem; margin: 0 0 1.1rem; }
+
+      /* result */
+      .result { display: grid; grid-template-columns: 340px 1fr; gap: 1.25rem; margin-top: 1.8rem; align-items: start; }
+      .summary h3 { margin: 0 0 .2rem; }
+      .badge { display: inline-flex; align-items: center; gap: .4rem; font-size: .78rem; font-weight: 700; color: #fff; padding: .25rem .6rem; border-radius: 999px; text-transform: uppercase; letter-spacing: .04em; }
+      .stat { font-size: 2.4rem; font-weight: 800; letter-spacing: -.03em; line-height: 1; margin: 1rem 0 .1rem; }
+      .stat-label { color: var(--muted); font-size: .9rem; }
+      .kv { margin-top: 1.1rem; }
+      .kv h4 { margin: 0 0 .45rem; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+      .taglist { display: flex; flex-wrap: wrap; gap: .4rem; }
+      .tag { font-size: .8rem; background: #f1f5f9; border-radius: 7px; padding: .25rem .55rem; color: #334155; }
+      .summary-actions { display: flex; gap: .6rem; margin-top: 1rem; flex-wrap: wrap; }
+      .btn.claim { width: 100%; margin: 1.4rem 0 0; }
+      .pricing { display: none; margin-top: 1rem; border-top: 1px dashed var(--line); padding-top: 1rem; }
+      .pricing.open { display: grid; gap: .55rem; }
+      .plan { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; border: 1px solid var(--line); border-radius: 11px; padding: .65rem .85rem; }
+      .plan strong { font-size: .95rem; }
+      .plan .price { font-weight: 800; color: var(--brand-dark); white-space: nowrap; }
+      .plan small { display: block; color: var(--muted); font-size: .78rem; line-height: 1.35; }
+      .pricing-note { text-align: center; color: var(--muted); font-size: .78rem; margin: .35rem 0 0; }
+
+      .browser { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 30px 60px -45px rgba(30,27,75,.5); }
+      .browser-bar { display: flex; align-items: center; gap: .5rem; padding: .6rem .8rem; background: #f8fafc; border-bottom: 1px solid var(--line); }
+      .browser-dots { display: flex; gap: .35rem; }
+      .browser-dots i { width: 11px; height: 11px; border-radius: 999px; background: #e2e8f0; }
+      .browser-url { flex: 1; font-size: .8rem; color: var(--muted); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: .25rem .7rem; text-align: center; }
+      .frame-holder { position: relative; aspect-ratio: 16 / 11; background: #fff; }
+      .ribbon { position: absolute; top: .7rem; right: .7rem; z-index: 2; background: rgba(15,23,42,.82); color: #fff; font-size: .7rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; padding: .3rem .7rem; border-radius: 999px; backdrop-filter: blur(4px); }
+      .frame-holder iframe { width: 100%; height: 100%; border: 0; display: block; }
+      .frame-loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: .9rem; background: #fff; }
+
+      .error { max-width: 640px; margin: 1.5rem auto 0; padding: 1rem 1.2rem; border-radius: 12px; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; }
+      .footer-note { text-align: center; color: var(--muted); font-size: .82rem; margin: 2.5rem 0 1rem; }
+
+      [data-stage="form"] .show-building, [data-stage="form"] .show-result { display: none; }
+      [data-stage="building"] .show-form, [data-stage="building"] .show-result { display: none; }
+      [data-stage="result"] .show-form, [data-stage="result"] .show-building { display: none; }
+
+      @media (max-width: 820px) {
+        .field-row { grid-template-columns: 1fr; }
+        .result { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap" id="app" data-stage="form">
+      <div class="topbar"><span class="spark">⚡</span> needawebsite.ai</div>
+
+      <!-- FORM -->
+      <section class="show-form">
+        <div class="hero">
+          <h1>Your website, <span class="grad">built by AI</span><br />in minutes.</h1>
+          <p>Type your business name. Watch your site, blog, and local SEO go live — instantly.</p>
+        </div>
+        <form class="card panel" id="build-form" novalidate>
+          <div class="wizard-progress" id="wizard-progress"></div>
+
+          <div class="wstep" data-step="0">
+            <div class="field-row">
+              <div>
+                <label for="name">Business name</label>
+                <input id="name" name="name" placeholder="Cool Breeze HVAC" autocomplete="off" />
+              </div>
+              <div>
+                <label for="city">City</label>
+                <input id="city" name="city" placeholder="Austin, TX" autocomplete="off" />
+              </div>
+            </div>
+            <label for="trade">Trade
+              <select id="trade">
+                <option value="auto">Auto-detect</option>
+                <option value="hvac">HVAC / Air Conditioning</option>
+                <option value="plumbing">Plumbing</option>
+                <option value="electrical">Electrical</option>
+                <option value="roofing">Roofing</option>
+                <option value="general">General / Other</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="wstep" data-step="1">
+            <div class="field-row">
+              <div>
+                <label for="phone">Phone</label>
+                <input id="phone" placeholder="(562) 555-0100" autocomplete="off" />
+              </div>
+              <div>
+                <label for="address">Address</label>
+                <input id="address" placeholder="123 Ocean Blvd, Long Beach, CA" autocomplete="off" />
+              </div>
+            </div>
+            <label for="hours">Hours <span class="hint">mention 24/7 or emergency service if you offer it</span>
+              <input id="hours" placeholder="Mon–Fri 8am–6pm" autocomplete="off" />
+            </label>
+          </div>
+
+          <div class="wstep" data-step="2">
+            <label for="services">Services <span class="hint">comma separated — we build a local SEO page for each</span>
+              <input id="services" placeholder="AC Repair, AC Installation, Heating Repair" autocomplete="off" />
+            </label>
+            <label for="serviceAreas">Service areas <span class="hint">comma separated — every city gets its own pages</span>
+              <input id="serviceAreas" placeholder="Long Beach CA, Lakewood CA, Signal Hill CA" autocomplete="off" />
+            </label>
+          </div>
+
+          <div class="wstep" data-step="3">
+            <label for="specialties">Specialties / what you're known for
+              <textarea id="specialties" rows="2" placeholder="Same-day AC repair, ductless mini-splits, 24/7 emergency service"></textarea>
+            </label>
+            <label for="differentiators">What makes you different
+              <textarea id="differentiators" rows="2" placeholder="Family-owned since 1998, flat-rate pricing, NATE-certified techs"></textarea>
+            </label>
+            <label for="about">About / your story
+              <textarea id="about" rows="3" placeholder="A few sentences about the business in the owner's own words…"></textarea>
+            </label>
+            <div class="field-row">
+              <div>
+                <label for="brandVoice">Brand voice</label>
+                <input id="brandVoice" placeholder="warm, local, no-nonsense" autocomplete="off" />
+              </div>
+              <div>
+                <label for="financing">Financing / warranty</label>
+                <input id="financing" placeholder="0% financing, 10-yr warranty" autocomplete="off" />
+              </div>
+            </div>
+          </div>
+
+          <div class="wstep" data-step="4">
+            <label for="photos">Photos <span class="hint">optional, up to 4 — real job &amp; team photos unlock the photo hero and gallery</span>
+              <input id="photos" type="file" accept="image/*" multiple />
+            </label>
+            <div class="photo-previews" id="photo-previews"></div>
+          </div>
+
+          <div class="wstep" data-step="5">
+            <div class="review" id="review"></div>
+          </div>
+
+          <div class="wizard-nav">
+            <button type="button" class="btn secondary" id="w-back">← Back</button>
+            <span class="whint" id="w-hint">optional — skip anything you're unsure of</span>
+            <button type="button" class="btn grow" id="w-next">Next →</button>
+            <button type="submit" class="btn grow" id="w-build">⚡ Build my website</button>
+          </div>
+          <button type="button" class="quick-build" id="quick-build">or skip the details — build instantly from just the name ⚡</button>
+        </form>
+        <p class="chips-label">No idea? Try one of these</p>
+        <div class="chips" id="chips"></div>
+        <div class="roster" id="roster" hidden>
+          <h2>Your sites <span class="count" id="roster-count">0</span></h2>
+          <div id="roster-list"></div>
+        </div>
+      </section>
+
+      <!-- BUILDING -->
+      <section class="show-building">
+        <div class="hero">
+          <h1>Building <span class="grad" id="building-name">your site</span>…</h1>
+          <p>Our AI is assembling a complete, SEO-ready website right now.</p>
+        </div>
+        <div class="card panel">
+          <p class="console-title">Live build</p>
+          <ul class="steps" id="steps"></ul>
+        </div>
+      </section>
+
+      <!-- RESULT -->
+      <section class="show-result">
+        <div class="result">
+          <div class="card panel summary" style="margin-top:0">
+            <span class="badge" id="r-badge">Trade</span>
+            <h3 id="r-name">Business</h3>
+            <div class="stat" id="r-pages">0</div>
+            <div class="stat-label">pages published, live now</div>
+            <div class="kv">
+              <h4 id="r-area-label">Local SEO pages</h4>
+              <div class="taglist" id="r-areas"></div>
+            </div>
+            <div class="kv">
+              <h4>Targeting keywords</h4>
+              <div class="taglist" id="r-keywords"></div>
+            </div>
+            <button class="btn claim" id="r-claim" type="button">🔒 Claim this website →</button>
+            <div class="pricing" id="pricing">
+              <div class="plan"><div><strong>Starter</strong><small>Website + hosting + monthly blog post</small></div><span class="price">$100/mo</span></div>
+              <div class="plan"><div><strong>Growth</strong><small>Weekly content + more local SEO pages + lead tracking</small></div><span class="price">$250/mo</span></div>
+              <div class="plan"><div><strong>Pro</strong><small>2× weekly content + Google Business Profile management</small></div><span class="price">$400/mo</span></div>
+              <p class="pricing-note">Checkout coming soon — your preview stays live for 7 days.</p>
+            </div>
+            <div class="summary-actions">
+              <button class="btn secondary" id="r-again" type="button">Build another</button>
+            </div>
+          </div>
+          <div class="browser">
+            <div class="browser-bar">
+              <div class="browser-dots"><i></i><i></i><i></i></div>
+              <div class="browser-url" id="r-url">needawebsite.ai</div>
+            </div>
+            <div class="frame-holder">
+              <span class="ribbon">Live preview</span>
+              <div class="frame-loading" id="frame-loading">Loading your live site…</div>
+              <iframe id="preview" title="Generated website preview"></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <p class="footer-note">Local demo · mock data · powered by the needawebsite.ai assessment agent</p>
+    </div>
+
+    <div class="wrap"><div class="error" id="error" style="display:none"></div></div>
+
+    <script>
+      const SITE_URL = "__SITE_URL__";
+      const app = document.getElementById("app");
+      const form = document.getElementById("build-form");
+      const nameInput = document.getElementById("name");
+      const cityInput = document.getElementById("city");
+      const errorBox = document.getElementById("error");
+
+      const EXAMPLES = [
+        { name: "Cool Breeze HVAC", city: "Austin, TX" },
+        { name: "Rapid Rooter Plumbing", city: "Denver, CO" },
+        { name: "Bright Spark Electric", city: "Mesa, AZ" },
+        { name: "Joe's Handyman Service", city: "Tampa, FL" },
+      ];
+      const THEME_COLORS = {
+        "cool-blue": "#0ea5e9", "deep-blue": "#2563eb", amber: "#f59e0b",
+        slate: "#ef4444", neutral: "#0d9488",
+      };
+      const STEPS = [
+        "Assessing your business",
+        "Detecting your trade",
+        "Writing your pages & local SEO",
+        "Building your website",
+        "Publishing — your site is live",
+      ];
+
+      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+      const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 24);
+
+      // example chips
+      const chipsEl = document.getElementById("chips");
+      EXAMPLES.forEach((ex) => {
+        const c = document.createElement("button");
+        c.className = "chip";
+        c.type = "button";
+        c.textContent = ex.name + " · " + ex.city;
+        c.addEventListener("click", () => {
+          nameInput.value = ex.name;
+          cityInput.value = ex.city;
+          build({ businessName: ex.name, city: ex.city }, ex.name);
+        });
+        chipsEl.appendChild(c);
+      });
+
+      function setStage(stage) { app.dataset.stage = stage; window.scrollTo({ top: 0, behavior: "smooth" }); }
+
+      function renderSteps() {
+        const ul = document.getElementById("steps");
+        ul.innerHTML = "";
+        STEPS.forEach((label, i) => {
+          const li = document.createElement("li");
+          li.className = "step";
+          li.id = "step-" + i;
+          li.innerHTML = '<span class="dot">' + (i + 1) + "</span><span>" + label + "…</span>";
+          ul.appendChild(li);
+        });
+      }
+      function markStep(i, state) {
+        const li = document.getElementById("step-" + i);
+        if (!li) return;
+        li.className = "step " + state;
+        if (state === "done") li.querySelector(".dot").textContent = "✓";
+      }
+
+      function showError(msg) {
+        setStage("form");
+        errorBox.style.display = "block";
+        errorBox.textContent = "Couldn't build the site: " + msg;
+      }
+
+      async function build(payload, displayName) {
+        errorBox.style.display = "none";
+        document.getElementById("building-name").textContent = displayName;
+        renderSteps();
+        setStage("building");
+
+        const fetchP = fetch("/api/generate", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(payload),
+        })
+          .then((r) => r.json())
+          .catch((e) => ({ ok: false, error: String(e) }));
+
+        for (let i = 0; i < STEPS.length - 1; i++) {
+          markStep(i, "active");
+          await sleep(520);
+          markStep(i, "done");
+        }
+        markStep(STEPS.length - 1, "active");
+
+        const data = await fetchP;
+        if (!data || !data.ok) return showError((data && data.error) || "generation failed");
+
+        markStep(STEPS.length - 1, "done");
+        await sleep(400);
+        showResult(data);
+        loadRoster();
+      }
+
+      const rosterEl = document.getElementById("roster");
+      const rosterList = document.getElementById("roster-list");
+      const rosterCount = document.getElementById("roster-count");
+
+      async function loadRoster() {
+        try {
+          const data = await fetch("/api/sites").then((r) => r.json());
+          const sites = (data && data.sites) || [];
+          rosterEl.hidden = sites.length === 0;
+          rosterCount.textContent = sites.length;
+          rosterList.innerHTML = "";
+          sites.forEach((s) => {
+            const card = document.createElement("div");
+            card.className = "site-card";
+
+            const dot = document.createElement("span");
+            dot.className = "site-dot";
+            dot.style.background = THEME_COLORS[s.theme] || "#6366f1";
+
+            const info = document.createElement("div");
+            info.className = "site-info";
+            const nm = document.createElement("div");
+            nm.className = "site-name";
+            nm.textContent = s.name;
+            const mt = document.createElement("div");
+            mt.className = "site-meta";
+            mt.textContent = s.trade + " · " + s.city + " · " + s.pageCount + " pages";
+            info.append(nm, mt);
+
+            const actions = document.createElement("div");
+            actions.className = "site-actions";
+            const view = document.createElement("button");
+            view.type = "button";
+            view.className = "btn secondary btn-sm";
+            view.textContent = "View";
+            view.addEventListener("click", () => activateSite(s.id, view));
+            const del = document.createElement("button");
+            del.type = "button";
+            del.className = "site-del";
+            del.setAttribute("aria-label", "Delete " + s.name);
+            del.textContent = "×";
+            del.addEventListener("click", async () => {
+              if (!confirm('Remove "' + s.name + '" from your sites?')) return;
+              await fetch("/api/sites/" + s.id, { method: "DELETE" });
+              loadRoster();
+            });
+            actions.append(view, del);
+
+            card.append(dot, info, actions);
+            rosterList.appendChild(card);
+          });
+        } catch {
+          /* roster is non-critical; the build flow still works without it */
+        }
+      }
+
+      async function activateSite(id, btn) {
+        const prev = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = "Loading…";
+        const data = await fetch("/api/sites/" + id + "/activate", { method: "POST" })
+          .then((r) => r.json())
+          .catch((e) => ({ ok: false, error: String(e) }));
+        await sleep(900);
+        btn.disabled = false;
+        btn.textContent = prev;
+        if (!data || !data.ok) return showError((data && data.error) || "couldn't load site");
+        showResult(data);
+      }
+
+      loadRoster();
+
+      function showResult(data) {
+        const s = data.summary;
+        const color = THEME_COLORS[s.theme] || "#6366f1";
+
+        const badge = document.getElementById("r-badge");
+        badge.textContent = s.trade;
+        badge.style.background = color;
+
+        document.getElementById("r-name").textContent = s.name;
+        document.getElementById("r-pages").textContent = s.pageCount;
+        document.getElementById("r-pages").style.color = color;
+
+        const areas = document.getElementById("r-areas");
+        areas.innerHTML = "";
+        (s.services || []).forEach((svc) => {
+          (s.serviceArea || []).forEach((city) => {
+            const t = document.createElement("span");
+            t.className = "tag";
+            t.textContent = svc + " · " + city;
+            areas.appendChild(t);
+          });
+        });
+        document.getElementById("r-area-label").textContent = s.areaPages + " local SEO pages";
+
+        const kw = document.getElementById("r-keywords");
+        kw.innerHTML = "";
+        (s.keywords || []).forEach((k) => {
+          const t = document.createElement("span");
+          t.className = "tag";
+          t.textContent = k;
+          kw.appendChild(t);
+        });
+
+        document.getElementById("r-url").textContent = slug(s.name) + ".needawebsite.ai";
+        document.getElementById("pricing").classList.remove("open");
+
+        const frame = document.getElementById("preview");
+        const loading = document.getElementById("frame-loading");
+        loading.style.display = "grid";
+        frame.onload = () => { loading.style.display = "none"; };
+        frame.src = (data.siteUrl || SITE_URL) + "/?t=" + Date.now();
+
+        setStage("result");
+      }
+
+      const splitList = (v) => v.split(",").map((s) => s.trim()).filter(Boolean);
+      const fieldVal = (id) => (document.getElementById(id)?.value || "").trim();
+
+      // optional photo uploads (downscaled in the browser, sent as data URLs)
+      const photoInput = document.getElementById("photos");
+      const photoPreviews = document.getElementById("photo-previews");
+      const MAX_PHOTOS = 4;
+      const MAX_DIM = 1600;
+      let pendingPhotos = [];
+
+      function downscale(file) {
+        return new Promise((resolve, reject) => {
+          const url = URL.createObjectURL(file);
+          const img = new Image();
+          img.onload = () => {
+            URL.revokeObjectURL(url);
+            const scale = Math.min(1, MAX_DIM / Math.max(img.width, img.height));
+            const c = document.createElement("canvas");
+            c.width = Math.max(1, Math.round(img.width * scale));
+            c.height = Math.max(1, Math.round(img.height * scale));
+            c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+            resolve(c.toDataURL("image/jpeg", 0.85));
+          };
+          img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("unreadable image")); };
+          img.src = url;
+        });
+      }
+
+      function renderPhotoPreviews() {
+        photoPreviews.innerHTML = "";
+        pendingPhotos.forEach((p, i) => {
+          const d = document.createElement("div");
+          d.className = "photo-thumb";
+          const img = document.createElement("img");
+          img.src = p.dataUrl;
+          img.alt = p.name;
+          const x = document.createElement("button");
+          x.type = "button";
+          x.className = "photo-x";
+          x.textContent = "×";
+          x.setAttribute("aria-label", "Remove " + p.name);
+          x.addEventListener("click", () => { pendingPhotos.splice(i, 1); renderPhotoPreviews(); });
+          d.append(img, x);
+          photoPreviews.appendChild(d);
+        });
+      }
+
+      photoInput.addEventListener("change", async () => {
+        const files = [...photoInput.files].slice(0, MAX_PHOTOS - pendingPhotos.length);
+        for (const f of files) {
+          if (!f.type.startsWith("image/")) continue;
+          try {
+            pendingPhotos.push({ name: f.name, dataUrl: await downscale(f) });
+          } catch { /* skip unreadable file */ }
+        }
+        photoInput.value = "";
+        renderPhotoPreviews();
+      });
+
+      // ——— wizard ———
+      const WSTEPS = ["Basics", "Contact", "Services", "Story", "Photos", "Review"];
+      const LAST_STEP = WSTEPS.length - 1;
+      let wstep = 0;
+      const wBack = document.getElementById("w-back");
+      const wNext = document.getElementById("w-next");
+      const wBuild = document.getElementById("w-build");
+      const wHint = document.getElementById("w-hint");
+      const quickBuild = document.getElementById("quick-build");
+      const progressEl = document.getElementById("wizard-progress");
+
+      function basicsValid() {
+        if (nameInput.value.trim() && cityInput.value.trim()) return true;
+        errorBox.style.display = "block";
+        errorBox.textContent = "Business name and city are required to build.";
+        (nameInput.value.trim() ? cityInput : nameInput).focus();
+        return false;
+      }
+
+      const PROFILE_FIELDS = ["phone", "address", "hours", "services", "specialties", "differentiators", "about", "brandVoice", "financing", "serviceAreas"];
+      function hasProfileExtras() {
+        return (
+          PROFILE_FIELDS.some((id) => fieldVal(id)) ||
+          fieldVal("trade") !== "auto" ||
+          pendingPhotos.length > 0
+        );
+      }
+
+      function renderReview() {
+        const review = document.getElementById("review");
+        review.innerHTML = "";
+        if (!hasProfileExtras()) {
+          const p = document.createElement("p");
+          p.className = "muted";
+          p.textContent = "Just the basics — we'll auto-detect the trade and enrich the rest. You can go back and add details any time for a sharper site.";
+          review.appendChild(p);
+        }
+        const rows = [];
+        const add = (label, value) => { if (value) rows.push([label, value]); };
+        add("Business", `${nameInput.value.trim()} · ${cityInput.value.trim()}`);
+        add("Trade", document.getElementById("trade").selectedOptions[0]?.textContent);
+        add("Phone", fieldVal("phone"));
+        add("Address", fieldVal("address"));
+        add("Hours", fieldVal("hours"));
+        add("Services", splitList(fieldVal("services")).join(", "));
+        add("Service areas", splitList(fieldVal("serviceAreas")).join(", "));
+        add("Specialties", fieldVal("specialties"));
+        add("Differentiators", fieldVal("differentiators"));
+        add("Story", fieldVal("about") && fieldVal("about").slice(0, 90) + (fieldVal("about").length > 90 ? "…" : ""));
+        add("Brand voice", fieldVal("brandVoice"));
+        add("Financing", fieldVal("financing"));
+        add("Photos", pendingPhotos.length ? `${pendingPhotos.length} uploaded` : "");
+        rows.forEach(([label, value]) => {
+          const row = document.createElement("div");
+          row.className = "review-row";
+          const b = document.createElement("b");
+          b.textContent = label;
+          const span = document.createElement("span");
+          span.textContent = value;
+          row.append(b, span);
+          review.appendChild(row);
+        });
+      }
+
+      function goStep(n) {
+        wstep = Math.max(0, Math.min(LAST_STEP, n));
+        document.querySelectorAll(".wstep").forEach((el) => {
+          el.classList.toggle("active", Number(el.dataset.step) === wstep);
+        });
+        progressEl.innerHTML = "";
+        WSTEPS.forEach((label, i) => {
+          const item = document.createElement("div");
+          item.className = "wp-item" + (i < wstep ? " done" : i === wstep ? " active" : "");
+          const bar = document.createElement("div");
+          bar.className = "wp-bar";
+          item.append(bar, document.createTextNode(label));
+          progressEl.appendChild(item);
+        });
+        wBack.style.display = wstep === 0 ? "none" : "";
+        wNext.style.display = wstep === LAST_STEP ? "none" : "";
+        wBuild.style.display = wstep === LAST_STEP ? "" : "none";
+        wHint.style.display = wstep === 0 || wstep === LAST_STEP ? "none" : "";
+        quickBuild.style.display = wstep === 0 ? "" : "none";
+        if (wstep === LAST_STEP) renderReview();
+      }
+
+      wNext.addEventListener("click", () => {
+        if (wstep === 0 && !basicsValid()) return;
+        errorBox.style.display = "none";
+        goStep(wstep + 1);
+      });
+      wBack.addEventListener("click", () => goStep(wstep - 1));
+      quickBuild.addEventListener("click", () => {
+        if (!basicsValid()) return;
+        build({ businessName: nameInput.value.trim(), city: cityInput.value.trim() }, nameInput.value.trim());
+      });
+      goStep(0);
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (wstep !== LAST_STEP) {
+          if (wstep === 0 && !basicsValid()) return;
+          goStep(wstep + 1);
+          return;
+        }
+        if (!basicsValid()) { goStep(0); return; }
+        const name = nameInput.value.trim();
+        const city = cityInput.value.trim();
+        if (hasProfileExtras()) {
+          const profile = {
+            businessName: name,
+            city,
+            trade: fieldVal("trade") || "auto",
+            phone: fieldVal("phone"),
+            address: fieldVal("address"),
+            hours: fieldVal("hours"),
+            services: splitList(fieldVal("services")),
+            specialties: fieldVal("specialties"),
+            differentiators: fieldVal("differentiators"),
+            about: fieldVal("about"),
+            brandVoice: fieldVal("brandVoice"),
+            financing: fieldVal("financing"),
+            serviceAreas: splitList(fieldVal("serviceAreas")),
+            photos: pendingPhotos.map((p) => ({ name: p.name, dataUrl: p.dataUrl })),
+          };
+          build({ mode: "profile", profile }, name);
+        } else {
+          build({ businessName: name, city }, name);
+        }
+      });
+
+      document.getElementById("r-claim").addEventListener("click", () => {
+        document.getElementById("pricing").classList.toggle("open");
+      });
+
+      document.getElementById("r-again").addEventListener("click", () => {
+        form.reset();
+        pendingPhotos = [];
+        renderPhotoPreviews();
+        goStep(0);
+        setStage("form");
+        nameInput.focus();
+      });
+    </script>
+  </body>
+</html>

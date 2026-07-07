@@ -1,0 +1,196 @@
+{
+  "meta": {
+    "id": "joes-handyman-service-tampa-fl",
+    "name": "Joes Handyman Service",
+    "city": "Tampa, FL",
+    "trade": "general",
+    "theme": "neutral",
+    "pageCount": 13,
+    "areaPages": 6,
+    "createdAt": "2026-07-07T19:05:14.874Z",
+    "updatedAt": "2026-07-07T19:06:34.353Z"
+  },
+  "summary": {
+    "name": "Joes Handyman Service",
+    "trade": "general",
+    "theme": "neutral",
+    "services": [
+      "Service Calls",
+      "Installations",
+      "Repairs",
+      "Routine Maintenance",
+      "Emergency Service",
+      "Free Estimates"
+    ],
+    "serviceArea": [
+      "Tampa, FL"
+    ],
+    "areaPages": 6,
+    "pageCount": 13,
+    "keywords": [
+      "home services Tampa, FL",
+      "local contractor Tampa, FL",
+      "Tampa, FL home repair"
+    ],
+    "blogTopics": [
+      "How to choose a local contractor you can actually trust",
+      "5 questions to ask before you hire anyone",
+      "Why hiring local matters for home services"
+    ]
+  },
+  "brief": {
+    "business": {
+      "name": "Joes Handyman Service",
+      "trade": "general",
+      "services": [
+        "Service Calls",
+        "Installations",
+        "Repairs",
+        "Routine Maintenance",
+        "Emergency Service",
+        "Free Estimates"
+      ],
+      "serviceArea": [
+        "Tampa, FL"
+      ],
+      "hours": "Mon–Sat 7:00 AM – 7:00 PM",
+      "phone": "(512) 555-0142",
+      "address": "123 Main St, Tampa, FL",
+      "photos": [
+        "https://picsum.photos/seed/nws-team/1200/800",
+        "https://picsum.photos/seed/nws-truck/1200/800"
+      ],
+      "reviewSummary": "Rated 4.8/5 across 126 Google reviews — customers consistently praise fast response and fair, upfront pricing.",
+      "tone": "professional, local, trustworthy"
+    },
+    "seo": {
+      "primaryKeywords": [
+        "home services Tampa, FL",
+        "local contractor Tampa, FL",
+        "Tampa, FL home repair"
+      ],
+      "serviceAreaPages": [
+        {
+          "service": "Service Calls",
+          "city": "Tampa, FL",
+          "slug": "service-calls-tampa-fl",
+          "title": "Service Calls in Tampa, FL"
+        },
+        {
+          "service": "Installations",
+          "city": "Tampa, FL",
+          "slug": "installations-tampa-fl",
+          "title": "Installations in Tampa, FL"
+        },
+        {
+          "service": "Repairs",
+          "city": "Tampa, FL",
+          "slug": "repairs-tampa-fl",
+          "title": "Repairs in Tampa, FL"
+        },
+        {
+          "service": "Routine Maintenance",
+          "city": "Tampa, FL",
+          "slug": "routine-maintenance-tampa-fl",
+          "title": "Routine Maintenance in Tampa, FL"
+        },
+        {
+          "service": "Emergency Service",
+          "city": "Tampa, FL",
+          "slug": "emergency-service-tampa-fl",
+          "title": "Emergency Service in Tampa, FL"
+        },
+        {
+          "service": "Free Estimates",
+          "city": "Tampa, FL",
+          "slug": "free-estimates-tampa-fl",
+          "title": "Free Estimates in Tampa, FL"
+        }
+      ],
+      "blogTopics": [
+        "How to choose a local contractor you can actually trust",
+        "5 questions to ask before you hire anyone",
+        "Why hiring local matters for home services"
+      ]
+    },
+    "site": {
+      "pages": [
+        "Home",
+        "Services",
+        "Service Areas",
+        "About",
+        "Reviews",
+        "Contact"
+      ],
+      "theme": "neutral"
+    },
+    "sitePlan": {
+      "home": [
+        {
+          "type": "hero",
+          "variant": "split"
+        },
+        {
+          "type": "trustBar"
+        },
+        {
+          "type": "services",
+          "variant": "grid",
+          "heading": "Our Services"
+        },
+        {
+          "type": "whyUs",
+          "heading": "Why Tampa, FL calls Joes Handyman Service",
+          "items": [
+            {
+              "title": "Professional service",
+              "text": ""
+            },
+            {
+              "title": "Local service",
+              "text": ""
+            },
+            {
+              "title": "Trustworthy service",
+              "text": ""
+            },
+            {
+              "title": "Upfront, honest pricing — no surprises",
+              "text": ""
+            }
+          ]
+        },
+        {
+          "type": "gallery",
+          "heading": "Our work"
+        },
+        {
+          "type": "reviews",
+          "heading": "What customers say",
+          "items": []
+        },
+        {
+          "type": "serviceAreas",
+          "heading": "Areas We Serve"
+        },
+        {
+          "type": "faq",
+          "heading": "Common questions",
+          "items": [
+            {
+              "title": "What are your hours?",
+              "text": "Mon–Sat 7:00 AM – 7:00 PM"
+            },
+            {
+              "title": "Do you serve my area?",
+              "text": "We serve Tampa, FL and nearby neighborhoods. If you're close, call us — we'll tell you straight."
+            }
+          ]
+        },
+        {
+          "type": "ctaBand"
+        }
+      ]
+    }
+  }
+}

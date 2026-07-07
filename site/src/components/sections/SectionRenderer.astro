@@ -1,0 +1,46 @@
+---
+import type { SiteSection } from "../../types";
+import HeroSection from "./HeroSection.astro";
+import TrustBar from "./TrustBar.astro";
+import EmergencyBanner from "./EmergencyBanner.astro";
+import ServicesSection from "./ServicesSection.astro";
+import WhyUs from "./WhyUs.astro";
+import StorySection from "./StorySection.astro";
+import ReviewsSection from "./ReviewsSection.astro";
+import FinancingBand from "./FinancingBand.astro";
+import ProcessSection from "./ProcessSection.astro";
+import ServiceAreasSection from "./ServiceAreasSection.astro";
+import FaqSection from "./FaqSection.astro";
+import GallerySection from "./GallerySection.astro";
+import CtaBandSection from "./CtaBandSection.astro";
+
+interface Props {
+  section: SiteSection;
+}
+const { section } = Astro.props;
+
+const COMPONENTS: Record<string, any> = {
+  hero: HeroSection,
+  trustBar: TrustBar,
+  emergencyBanner: EmergencyBanner,
+  services: ServicesSection,
+  whyUs: WhyUs,
+  story: StorySection,
+  reviews: ReviewsSection,
+  financing: FinancingBand,
+  process: ProcessSection,
+  serviceAreas: ServiceAreasSection,
+  faq: FaqSection,
+  gallery: GallerySection,
+  ctaBand: CtaBandSection,
+};
+
+const Component = COMPONENTS[section.type];
+const marker = section.variant ? `${section.type}:${section.variant}` : section.type;
+---
+
+{Component && (
+  <div style="display: contents" data-section={marker}>
+    <Component section={section} />
+  </div>
+)}

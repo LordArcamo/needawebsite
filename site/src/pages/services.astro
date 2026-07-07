@@ -1,0 +1,31 @@
+---
+import Base from "../layouts/Base.astro";
+import CTA from "../components/CTA.astro";
+import { brief, primaryCity } from "../data/brief";
+
+const blurb = (s: string) =>
+  brief.copy?.serviceBlurbs?.[s] ??
+  `From routine work to urgent jobs, our team handles ${s.toLowerCase()} across ${primaryCity} with upfront pricing and reliable, on-time service.`;
+---
+
+<Base title={`Services | ${brief.business.name}`}>
+  <section class="section page-head">
+    <div class="container">
+      <h1>Our Services</h1>
+      <p class="lead">Everything {brief.business.name} offers in {primaryCity}.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="grid">
+        {brief.business.services.map((s) => (
+          <article class="card">
+            <h3>{s}</h3>
+            <p>{blurb(s)}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <CTA />
+</Base>

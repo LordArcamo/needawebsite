@@ -1,0 +1,21 @@
+---
+import type { SiteSection } from "../../types";
+import { brief } from "../../data/brief";
+
+interface Props {
+  section: SiteSection;
+}
+const { section } = Astro.props;
+---
+
+<section class="section section--alt">
+  <div class="container">
+    <h2>{section.heading ?? "Areas We Serve"}</h2>
+    {section.body && <p class="lead">{section.body}</p>}
+    <ul class="areas">
+      {brief.seo.serviceAreaPages.map((p) => (
+        <li><a href={`/areas/${p.slug}`}>{p.title} &rarr;</a></li>
+      ))}
+    </ul>
+  </div>
+</section>

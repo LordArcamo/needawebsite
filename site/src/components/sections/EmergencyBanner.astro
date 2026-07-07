@@ -1,0 +1,19 @@
+---
+import type { SiteSection } from "../../types";
+import { brief, phoneHref } from "../../data/brief";
+
+interface Props {
+  section: SiteSection;
+}
+const { section } = Astro.props;
+const text = section.body ?? `24/7 emergency service — we pick up when it can't wait.`;
+---
+
+<div class="emergency">
+  <div class="container emergency-inner">
+    <span class="pulse-dot" aria-hidden="true"></span>
+    <strong>{section.heading ?? "Emergency?"}</strong>
+    <span class="emergency-text">{text}</span>
+    {brief.business.phone && <a class="emergency-call" href={phoneHref}>Call {brief.business.phone}</a>}
+  </div>
+</div>

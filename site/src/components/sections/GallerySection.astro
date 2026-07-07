@@ -1,0 +1,23 @@
+---
+import type { SiteSection } from "../../types";
+import { brief } from "../../data/brief";
+
+interface Props {
+  section: SiteSection;
+}
+const { section } = Astro.props;
+const photos = brief.business.photos.slice(0, 4);
+---
+
+{photos.length >= 2 && (
+  <section class="section">
+    <div class="container">
+      <h2>{section.heading ?? "Our work"}</h2>
+      <div class="shots">
+        {photos.map((src, i) => (
+          <img src={src} alt={`${brief.business.name} — recent work ${i + 1}`} loading="lazy" class={i === 0 ? "shot shot--wide" : "shot"} />
+        ))}
+      </div>
+    </div>
+  </section>
+)}

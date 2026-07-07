@@ -1,0 +1,12 @@
+---
+import { brief } from "../data/brief";
+---
+
+{brief.business.reviewSummary && (
+  <section class="section reviews">
+    <div class="container">
+      <div class="rating">★★★★★</div>
+      <p class="review-summary lead">{brief.business.reviewSummary}</p>
+    </div>
+  </section>
+)}

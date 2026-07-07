@@ -1,0 +1,48 @@
+---
+import Base from "../../layouts/Base.astro";
+import CTA from "../../components/CTA.astro";
+import { brief, phoneHref } from "../../data/brief";
+import type { ServiceAreaPage } from "../../types";
+
+export function getStaticPaths() {
+  return brief.seo.serviceAreaPages.map((page) => ({
+    params: { slug: page.slug },
+    props: { page },
+  }));
+}
+
+interface Props {
+  page: ServiceAreaPage;
+}
+const { page } = Astro.props;
+const desc = `Looking for ${page.service.toLowerCase()} in ${page.city}? ${brief.business.name} delivers fast, reliable ${page.service.toLowerCase()} with upfront, honest pricing.`;
+const traits = brief.business.tone.split(",").map((s) => s.trim()).filter(Boolean);
+---
+
+<Base title={`${page.title} | ${brief.business.name}`} description={desc}>
+  <section class="section page-head">
+    <div class="container">
+      <p class="eyebrow">{page.city}</p>
+      <h1>{page.title}</h1>
+      <p class="lead">{desc}</p>
+      <div class="hero-cta">
+        {brief.business.phone && (
+          <a class="btn btn--call lg" href={phoneHref}>Call {brief.business.phone}</a>
+        )}
+        <a class="btn btn--ghost lg" href="/contact">Request a quote</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <h2>Why {page.city} chooses {brief.business.name}</h2>
+      <ul class="checks">
+        {traits.map((trait) => <li>{trait.charAt(0).toUpperCase() + trait.slice(1)} service</li>)}
+        <li>Upfront, honest pricing — no surprises</li>
+        <li>Fast scheduling, often same-day</li>
+        {brief.business.reviewSummary && <li>{brief.business.reviewSummary}</li>}
+      </ul>
+    </div>
+  </section>
+  <CTA />
+</Base>

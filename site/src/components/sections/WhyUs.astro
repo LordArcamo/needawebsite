@@ -1,0 +1,25 @@
+---
+import type { SiteSection } from "../../types";
+import { brief, primaryCity } from "../../data/brief";
+
+interface Props {
+  section: SiteSection;
+}
+const { section } = Astro.props;
+const items = section.items ?? [];
+---
+
+<section class="section">
+  <div class="container">
+    <h2>{section.heading ?? `Why ${primaryCity} calls ${brief.business.name}`}</h2>
+    {section.body && <p class="lead">{section.body}</p>}
+    <ul class="checks checks--cols">
+      {items.map((item) => (
+        <li>
+          <strong>{item.title}</strong>
+          {item.text && <span class="muted"> — {item.text}</span>}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

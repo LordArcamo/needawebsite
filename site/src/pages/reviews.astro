@@ -1,0 +1,16 @@
+---
+import Base from "../layouts/Base.astro";
+import CTA from "../components/CTA.astro";
+import { brief } from "../data/brief";
+---
+
+<Base title={`Reviews | ${brief.business.name}`}>
+  <section class="section page-head">
+    <div class="container reviews">
+      <div class="rating">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <h1>What customers say</h1>
+      {brief.business.reviewSummary && <p class="lead review-summary">{brief.business.reviewSummary}</p>}
+    </div>
+  </section>
+  <CTA />
+</Base>

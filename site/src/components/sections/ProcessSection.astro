@@ -1,0 +1,27 @@
+---
+import type { SiteSection } from "../../types";
+
+interface Props {
+  section: SiteSection;
+}
+const { section } = Astro.props;
+const steps = section.items ?? [];
+---
+
+{steps.length > 0 && (
+  <section class="section">
+    <div class="container">
+      <h2>{section.heading ?? "How it works"}</h2>
+      {section.body && <p class="lead">{section.body}</p>}
+      <ol class="steps">
+        {steps.map((step, i) => (
+          <li class="step-card">
+            <span class="step-num">{String(i + 1).padStart(2, "0")}</span>
+            <h3>{step.title}</h3>
+            {step.text && <p class="muted">{step.text}</p>}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+)}

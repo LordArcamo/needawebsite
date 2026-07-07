@@ -1,0 +1,43 @@
+---
+import type { SiteSection } from "../../types";
+import { brief, primaryCity } from "../../data/brief";
+
+interface Props {
+  section: SiteSection;
+}
+const { section } = Astro.props;
+const variant = section.variant ?? "grid";
+
+const blurb = (svc: string) =>
+  brief.copy?.serviceBlurbs?.[svc] ??
+  `Professional ${svc.toLowerCase()} in ${primaryCity}. Upfront pricing, fast scheduling, and workmanship you can rely on.`;
+---
+
+<section class="section section--alt">
+  <div class="container">
+    <h2>{section.heading ?? "Our Services"}</h2>
+    {section.body && <p class="lead">{section.body}</p>}
+    {variant === "list" ? (
+      <ol class="svc-list">
+        {brief.business.services.map((svc, i) => (
+          <li class="svc-row">
+            <span class="svc-num">{String(i + 1).padStart(2, "0")}</span>
+            <div>
+              <h3>{svc}</h3>
+              <p class="muted">{blurb(svc)}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    ) : (
+      <div class="grid">
+        {brief.business.services.map((svc) => (
+          <article class="card">
+            <h3>{svc}</h3>
+            <p>{blurb(svc)}</p>
+          </article>
+        ))}
+      </div>
+    )}
+  </div>
+</section>

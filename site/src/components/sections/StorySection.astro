@@ -1,0 +1,28 @@
+---
+import type { SiteSection } from "../../types";
+import { brief } from "../../data/brief";
+
+interface Props {
+  section: SiteSection;
+}
+const { section } = Astro.props;
+const text = section.body ?? brief.copy?.about ?? "";
+const paras = text.split(/\n\n+/).map((p) => p.trim()).filter(Boolean);
+const photo = brief.business.photos[1] ?? brief.business.photos[0];
+---
+
+{paras.length > 0 && (
+  <section class="section story">
+    <div class="container story-grid">
+      <div class="story-text">
+        <h2>{section.heading ?? `The ${brief.business.name} story`}</h2>
+        {paras.map((p, i) => <p class={i === 0 ? "story-lead" : "muted"}>{p}</p>)}
+      </div>
+      {photo && (
+        <figure class="story-media">
+          <img src={photo} alt={`${brief.business.name} on the job`} loading="lazy" />
+        </figure>
+      )}
+    </div>
+  </section>
+)}

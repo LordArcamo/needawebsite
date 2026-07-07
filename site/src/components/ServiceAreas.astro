@@ -1,0 +1,16 @@
+---
+import { brief } from "../data/brief";
+const pages = brief.seo.serviceAreaPages;
+---
+
+<section class="section section--alt">
+  <div class="container">
+    <h2>Areas We Serve</h2>
+    <p class="muted">Local {brief.business.serviceArea.join(", ")} service — pick what you need.</p>
+    <ul class="areas">
+      {pages.map((p) => (
+        <li><a href={`/areas/${p.slug}`}>{p.title} &rarr;</a></li>
+      ))}
+    </ul>
+  </div>
+</section>

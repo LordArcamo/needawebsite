@@ -1,0 +1,134 @@
+{
+  "meta": {
+    "id": "sunset-roofing-co-phoenix-az",
+    "name": "Sunset Roofing Co",
+    "city": "Phoenix, AZ",
+    "trade": "roofing",
+    "theme": "slate",
+    "pageCount": 13,
+    "areaPages": 6,
+    "createdAt": "2026-07-04T06:25:36.319Z",
+    "updatedAt": "2026-07-04T06:25:36.319Z"
+  },
+  "summary": {
+    "name": "Sunset Roofing Co",
+    "trade": "roofing",
+    "theme": "slate",
+    "services": [
+      "Roof Repair",
+      "Roof Replacement",
+      "Storm Damage Repair",
+      "Gutter Installation",
+      "Roof Inspection",
+      "Emergency Roof Tarping"
+    ],
+    "serviceArea": [
+      "Phoenix, AZ"
+    ],
+    "areaPages": 6,
+    "pageCount": 13,
+    "keywords": [
+      "roofing contractor Phoenix, AZ",
+      "roof repair Phoenix, AZ",
+      "roof replacement Phoenix, AZ",
+      "storm damage roof repair Phoenix, AZ",
+      "roof inspection Phoenix, AZ"
+    ],
+    "blogTopics": [
+      "How to spot roof storm damage from the ground",
+      "How long does a roof actually last?",
+      "Does homeowners insurance cover roof replacement?",
+      "Metal vs. asphalt shingle: which roof is worth it?"
+    ]
+  },
+  "brief": {
+    "business": {
+      "name": "Sunset Roofing Co",
+      "trade": "roofing",
+      "services": [
+        "Roof Repair",
+        "Roof Replacement",
+        "Storm Damage Repair",
+        "Gutter Installation",
+        "Roof Inspection",
+        "Emergency Roof Tarping"
+      ],
+      "serviceArea": [
+        "Phoenix, AZ"
+      ],
+      "hours": "Mon–Sat 7:00 AM – 7:00 PM",
+      "phone": "(512) 555-0142",
+      "address": "123 Main St, Phoenix, AZ",
+      "photos": [
+        "https://picsum.photos/seed/nws-team/1200/800",
+        "https://picsum.photos/seed/nws-truck/1200/800"
+      ],
+      "reviewSummary": "Rated 4.8/5 across 126 Google reviews — customers consistently praise fast response and fair, upfront pricing.",
+      "tone": "durable, insurance-savvy, free-inspection"
+    },
+    "seo": {
+      "primaryKeywords": [
+        "roofing contractor Phoenix, AZ",
+        "roof repair Phoenix, AZ",
+        "roof replacement Phoenix, AZ",
+        "storm damage roof repair Phoenix, AZ",
+        "roof inspection Phoenix, AZ"
+      ],
+      "serviceAreaPages": [
+        {
+          "service": "Roof Repair",
+          "city": "Phoenix, AZ",
+          "slug": "roof-repair-phoenix-az",
+          "title": "Roof Repair in Phoenix, AZ"
+        },
+        {
+          "service": "Roof Replacement",
+          "city": "Phoenix, AZ",
+          "slug": "roof-replacement-phoenix-az",
+          "title": "Roof Replacement in Phoenix, AZ"
+        },
+        {
+          "service": "Storm Damage Repair",
+          "city": "Phoenix, AZ",
+          "slug": "storm-damage-repair-phoenix-az",
+          "title": "Storm Damage Repair in Phoenix, AZ"
+        },
+        {
+          "service": "Gutter Installation",
+          "city": "Phoenix, AZ",
+          "slug": "gutter-installation-phoenix-az",
+          "title": "Gutter Installation in Phoenix, AZ"
+        },
+        {
+          "service": "Roof Inspection",
+          "city": "Phoenix, AZ",
+          "slug": "roof-inspection-phoenix-az",
+          "title": "Roof Inspection in Phoenix, AZ"
+        },
+        {
+          "service": "Emergency Roof Tarping",
+          "city": "Phoenix, AZ",
+          "slug": "emergency-roof-tarping-phoenix-az",
+          "title": "Emergency Roof Tarping in Phoenix, AZ"
+        }
+      ],
+      "blogTopics": [
+        "How to spot roof storm damage from the ground",
+        "How long does a roof actually last?",
+        "Does homeowners insurance cover roof replacement?",
+        "Metal vs. asphalt shingle: which roof is worth it?"
+      ]
+    },
+    "site": {
+      "pages": [
+        "Home",
+        "Services",
+        "Service Areas",
+        "About",
+        "Reviews",
+        "Contact"
+      ],
+      "theme": "slate"
+    }
+  }
+}

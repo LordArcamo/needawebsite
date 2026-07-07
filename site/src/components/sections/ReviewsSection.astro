@@ -1,0 +1,31 @@
+---
+import type { SiteSection } from "../../types";
+import { brief } from "../../data/brief";
+
+interface Props {
+  section: SiteSection;
+}
+const { section } = Astro.props;
+const quotes = (section.items ?? []).filter((q) => q.text);
+---
+
+<section class="section section--alt reviews-sec">
+  <div class="container">
+    <h2>{section.heading ?? "What customers say"}</h2>
+    {quotes.length > 0 ? (
+      <div class="pulls">
+        {quotes.map((q) => (
+          <blockquote class="pull">
+            <p>{q.text}</p>
+            <cite>{q.title}</cite>
+          </blockquote>
+        ))}
+      </div>
+    ) : (
+      <div class="reviews">
+        <div class="rating" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        {brief.business.reviewSummary && <p class="lead review-summary">{brief.business.reviewSummary}</p>}
+      </div>
+    )}
+  </div>
+</section>

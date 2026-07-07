@@ -1,0 +1,67 @@
+---
+import type { SiteSection } from "../../types";
+import { brief, phoneHref, tradeNoun, primaryCity } from "../../data/brief";
+
+interface Props {
+  section: SiteSection;
+}
+const { section } = Astro.props;
+const variant = section.variant ?? "split";
+
+const headline = brief.copy?.heroHeadline ?? section.heading ?? `${primaryCity}'s Trusted ${tradeNoun}`;
+const teaser = brief.business.services.slice(0, 3).join(" · ");
+const subhead =
+  brief.copy?.heroSubhead ??
+  section.body ??
+  `${teaser} — and more. ${brief.business.reviewSummary ?? "Fast scheduling and honest, upfront pricing."}`;
+const photo = brief.business.photos[0];
+const storyLead = brief.copy?.about?.split(/\n\n+/)[0] ?? subhead;
+---
+
+{variant === "banner" && photo ? (
+  <section class="hero hero--banner" style={`background-image: url('${photo}')`}>
+    <div class="hero-banner-scrim"></div>
+    <div class="container hero-banner-inner">
+      <p class="eyebrow rise">{brief.business.tone}</p>
+      <h1 class="rise">{headline}</h1>
+      <p class="lead rise">{subhead}</p>
+      <div class="hero-cta rise">
+        {brief.business.phone && <a class="btn btn--call lg" href={phoneHref}>Call {brief.business.phone}</a>}
+        <a class="btn btn--ghost lg" href="/contact">Request a quote</a>
+      </div>
+    </div>
+  </section>
+) : variant === "story" ? (
+  <section class="hero hero--story">
+    <div class="container hero-story-inner">
+      <p class="eyebrow rise">{brief.business.tone}</p>
+      <h1 class="rise">{headline}</h1>
+      <p class="lead rise">{storyLead}</p>
+      <div class="hero-cta rise">
+        {brief.business.phone && <a class="btn btn--call lg" href={phoneHref}>Call {brief.business.phone}</a>}
+        <a class="btn btn--ghost lg" href="/contact">Request a quote</a>
+      </div>
+      {brief.business.hours && <p class="hero-hours rise">{brief.business.hours}</p>}
+    </div>
+  </section>
+) : (
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow rise">{brief.business.tone}</p>
+        <h1 class="rise">{headline}</h1>
+        <p class="lead rise">{subhead}</p>
+        <div class="hero-cta rise">
+          {brief.business.phone && <a class="btn btn--call lg" href={phoneHref}>Call {brief.business.phone}</a>}
+          <a class="btn btn--ghost lg" href="/contact">Request a quote</a>
+        </div>
+        {brief.business.hours && <p class="hero-hours rise">{brief.business.hours}</p>}
+      </div>
+      {photo && (
+        <div class="hero-media rise">
+          <img src={photo} alt={`${brief.business.name} — our team at work`} loading="eager" />
+        </div>
+      )}
+    </div>
+  </section>
+)}

@@ -1,0 +1,32 @@
+---
+import Base from "../layouts/Base.astro";
+import CTA from "../components/CTA.astro";
+import { brief, primaryCity } from "../data/brief";
+
+const topServices = brief.business.services.slice(0, 3).join(", ").toLowerCase();
+const aboutText =
+  brief.copy?.about ??
+  `${brief.business.name} is your local team for ${topServices} and more in ${primaryCity}. We focus on doing the job right the first time, with clear communication and fair, upfront pricing.`;
+const aboutParas = aboutText
+  .split(/\n\n+/)
+  .map((p) => p.trim())
+  .filter(Boolean);
+---
+
+<Base title={`About | ${brief.business.name}`}>
+  <section class="section page-head">
+    <div class="container">
+      <h1>About {brief.business.name}</h1>
+      <p class="lead">{brief.business.tone} — proudly serving {primaryCity}.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose">
+      {aboutParas.map((p) => <p>{p}</p>)}
+      {brief.business.reviewSummary && <p>{brief.business.reviewSummary}</p>}
+      {brief.business.hours && <p><strong>Hours:</strong> {brief.business.hours}</p>}
+      {brief.business.address && <p><strong>Location:</strong> {brief.business.address}</p>}
+    </div>
+  </section>
+  <CTA />
+</Base>

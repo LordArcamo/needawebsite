@@ -1,0 +1,16 @@
+---
+import Base from "../layouts/Base.astro";
+import SectionRenderer from "../components/sections/SectionRenderer.astro";
+import { brief, DEFAULT_PLAN } from "../data/brief";
+
+// The home page is COMPOSED, not templated: the Site Architect decides the
+// section stack per business (brief.sitePlan). Briefs generated before the
+// architect existed fall back to the classic layout.
+const plan = brief.sitePlan?.home?.length ? brief.sitePlan.home : DEFAULT_PLAN;
+---
+
+<Base>
+  {plan.map((section) => (
+    <SectionRenderer section={section} />
+  ))}
+</Base>

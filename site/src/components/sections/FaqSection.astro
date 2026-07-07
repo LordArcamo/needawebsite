@@ -1,0 +1,23 @@
+---
+import type { SiteSection } from "../../types";
+
+interface Props {
+  section: SiteSection;
+}
+const { section } = Astro.props;
+const faqs = (section.items ?? []).filter((f) => f.title && f.text);
+---
+
+{faqs.length > 0 && (
+  <section class="section section--alt">
+    <div class="container faq-wrap">
+      <h2>{section.heading ?? "Common questions"}</h2>
+      {faqs.map((f) => (
+        <details class="faq">
+          <summary>{f.title}<span class="faq-plus" aria-hidden="true">+</span></summary>
+          <p class="muted">{f.text}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+)}

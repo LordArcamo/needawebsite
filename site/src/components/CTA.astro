@@ -1,0 +1,16 @@
+---
+import { brief, phoneHref } from "../data/brief";
+---
+
+<section class="cta">
+  <div class="container cta-inner">
+    <h2>Need help today?</h2>
+    <p>{brief.business.name} is ready when you are.</p>
+    <div class="hero-cta">
+      {brief.business.phone && (
+        <a class="btn btn--call lg" href={phoneHref}>Call {brief.business.phone}</a>
+      )}
+      <a class="btn btn--ghost lg" href="/contact">Request a quote</a>
+    </div>
+  </div>
+</section>

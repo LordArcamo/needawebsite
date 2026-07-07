@@ -1,0 +1,20 @@
+---
+import { brief, primaryCity } from "../../data/brief";
+
+const summary = brief.business.reviewSummary ?? "";
+const rating = summary.match(/([0-9.]+)\s*\/\s*5/)?.[1];
+const count = summary.match(/(\d+)\s+(?:Google\s+)?reviews/i)?.[1];
+
+const segments = [
+  rating ? `★ ${rating}/5 rating` : null,
+  count ? `${count} Google reviews` : null,
+  brief.business.hours ?? null,
+  `Serving ${primaryCity}`,
+].filter(Boolean) as string[];
+---
+
+<div class="trust-bar">
+  <div class="container trust-bar-inner">
+    {segments.map((seg) => <span class="trust-seg">{seg}</span>)}
+  </div>
+</div>

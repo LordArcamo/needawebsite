@@ -1,0 +1,24 @@
+---
+import Base from "../../layouts/Base.astro";
+import CTA from "../../components/CTA.astro";
+import { brief } from "../../data/brief";
+---
+
+<Base title={`Service Areas | ${brief.business.name}`}>
+  <section class="section page-head">
+    <div class="container">
+      <h1>Areas We Serve</h1>
+      <p class="lead">{brief.business.name} proudly serves {brief.business.serviceArea.join(", ")}.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <ul class="areas">
+        {brief.seo.serviceAreaPages.map((p) => (
+          <li><a href={`/areas/${p.slug}`}>{p.title} &rarr;</a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <CTA />
+</Base>

@@ -1,0 +1,134 @@
+{
+  "meta": {
+    "id": "cool-breeze-hvac-austin-tx",
+    "name": "Cool Breeze HVAC",
+    "city": "Austin, TX",
+    "trade": "hvac",
+    "theme": "cool-blue",
+    "pageCount": 13,
+    "areaPages": 6,
+    "createdAt": "2026-07-04T06:25:36.307Z",
+    "updatedAt": "2026-07-04T06:25:36.307Z"
+  },
+  "summary": {
+    "name": "Cool Breeze HVAC",
+    "trade": "hvac",
+    "theme": "cool-blue",
+    "services": [
+      "AC Repair",
+      "AC Installation",
+      "Heating Repair",
+      "Furnace Installation",
+      "HVAC Maintenance",
+      "Duct Cleaning"
+    ],
+    "serviceArea": [
+      "Austin, TX"
+    ],
+    "areaPages": 6,
+    "pageCount": 13,
+    "keywords": [
+      "ac repair Austin, TX",
+      "hvac contractor Austin, TX",
+      "air conditioning installation Austin, TX",
+      "furnace repair Austin, TX",
+      "emergency ac repair Austin, TX"
+    ],
+    "blogTopics": [
+      "How often should you really change your HVAC filter?",
+      "5 signs your AC needs repair before summer hits",
+      "Furnace vs. heat pump: which is right for your home?",
+      "What does an HVAC tune-up actually include?"
+    ]
+  },
+  "brief": {
+    "business": {
+      "name": "Cool Breeze HVAC",
+      "trade": "hvac",
+      "services": [
+        "AC Repair",
+        "AC Installation",
+        "Heating Repair",
+        "Furnace Installation",
+        "HVAC Maintenance",
+        "Duct Cleaning"
+      ],
+      "serviceArea": [
+        "Austin, TX"
+      ],
+      "hours": "Mon–Sat 7:00 AM – 7:00 PM",
+      "phone": "(512) 555-0142",
+      "address": "123 Main St, Austin, TX",
+      "photos": [
+        "https://picsum.photos/seed/nws-team/1200/800",
+        "https://picsum.photos/seed/nws-truck/1200/800"
+      ],
+      "reviewSummary": "Rated 4.8/5 across 126 Google reviews — customers consistently praise fast response and fair, upfront pricing.",
+      "tone": "trustworthy, fast-response, local expert"
+    },
+    "seo": {
+      "primaryKeywords": [
+        "ac repair Austin, TX",
+        "hvac contractor Austin, TX",
+        "air conditioning installation Austin, TX",
+        "furnace repair Austin, TX",
+        "emergency ac repair Austin, TX"
+      ],
+      "serviceAreaPages": [
+        {
+          "service": "AC Repair",
+          "city": "Austin, TX",
+          "slug": "ac-repair-austin-tx",
+          "title": "AC Repair in Austin, TX"
+        },
+        {
+          "service": "AC Installation",
+          "city": "Austin, TX",
+          "slug": "ac-installation-austin-tx",
+          "title": "AC Installation in Austin, TX"
+        },
+        {
+          "service": "Heating Repair",
+          "city": "Austin, TX",
+          "slug": "heating-repair-austin-tx",
+          "title": "Heating Repair in Austin, TX"
+        },
+        {
+          "service": "Furnace Installation",
+          "city": "Austin, TX",
+          "slug": "furnace-installation-austin-tx",
+          "title": "Furnace Installation in Austin, TX"
+        },
+        {
+          "service": "HVAC Maintenance",
+          "city": "Austin, TX",
+          "slug": "hvac-maintenance-austin-tx",
+          "title": "HVAC Maintenance in Austin, TX"
+        },
+        {
+          "service": "Duct Cleaning",
+          "city": "Austin, TX",
+          "slug": "duct-cleaning-austin-tx",
+          "title": "Duct Cleaning in Austin, TX"
+        }
+      ],
+      "blogTopics": [
+        "How often should you really change your HVAC filter?",
+        "5 signs your AC needs repair before summer hits",
+        "Furnace vs. heat pump: which is right for your home?",
+        "What does an HVAC tune-up actually include?"
+      ]
+    },
+    "site": {
+      "pages": [
+        "Home",
+        "Services",
+        "Service Areas",
+        "About",
+        "Reviews",
+        "Contact"
+      ],
+      "theme": "cool-blue"
+    }
+  }
+}

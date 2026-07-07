@@ -1,0 +1,33 @@
+---
+import { brief, phoneHref } from "../data/brief";
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <div class="brand">{brief.business.name}</div>
+      {brief.business.address && <p class="muted">{brief.business.address}</p>}
+      {brief.business.hours && <p class="muted">{brief.business.hours}</p>}
+    </div>
+    <div>
+      <h4>Services</h4>
+      <ul>{brief.business.services.slice(0, 6).map((s) => <li>{s}</li>)}</ul>
+    </div>
+    <div>
+      <h4>Service Areas</h4>
+      <ul>{brief.business.serviceArea.map((c) => <li>{c}</li>)}</ul>
+    </div>
+    <div>
+      <h4>Get in touch</h4>
+      {brief.business.phone && (
+        <p><a href={phoneHref}>{brief.business.phone}</a></p>
+      )}
+      <a class="btn btn--ghost" href="/contact">Request service</a>
+    </div>
+  </div>
+  <div class="container footer-base">
+    <span>&copy; {year} {brief.business.name}. All rights reserved.</span>
+    <span>Built with needawebsite.ai</span>
+  </div>
+</footer>

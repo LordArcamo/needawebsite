@@ -1,0 +1,27 @@
+---
+import Base from "../../layouts/Base.astro";
+import CTA from "../../components/CTA.astro";
+import { brief } from "../../data/brief";
+---
+
+<Base title={`Tips & Guides | ${brief.business.name}`}>
+  <section class="section page-head">
+    <div class="container">
+      <h1>Tips &amp; Guides</h1>
+      <p class="lead">Helpful advice from {brief.business.name}.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="grid">
+        {brief.seo.blogTopics.map((topic) => (
+          <article class="card">
+            <h3>{topic}</h3>
+            <p class="muted">Coming soon</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <CTA />
+</Base>
