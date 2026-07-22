@@ -5,7 +5,7 @@ Status in one line: **demo-ready today · pricing wired into the demo · two API
 
 ---
 
-## 1. What the product does today (I'll show you live — 10 minutes)
+## 1. What the product does today
 
 - [x] **Type any business name → a complete website builds itself in about a minute**, live on screen. This is the demo magic.
 - [x] **Deep intake when we have a real client**: a 6-step wizard (contact, services, story, photos) — the site comes out tailored to *that* business, not a template fill.
@@ -26,7 +26,7 @@ Status in one line: **demo-ready today · pricing wired into the demo · two API
 
 ## 3. What I need from you
 
-- [ ] **Sit through the 10-minute demo** (word-for-word script lives in `DEMO-SCRIPT.md` — either of us can run it) and react like a skeptical customer — tear it apart.
+- [ ] **Look at the product with me** — live on my laptop, whenever you're free — and react like a skeptical customer. Tear it apart.
 - [ ] **Sign off the pricing ladder**: $100 Starter (site + hosting + monthly content) / $250 Growth (weekly content + more SEO pages + lead tracking) / $400 Pro (2× weekly + Google Business Profile management). Change anything? Now's the time.
 - [ ] **Pick our first target**: which trade(s) and which city/metro do we attack first?
 - [ ] **Bring 2–3 real local businesses** to build demo sites for — name + city is enough, a Google Maps link is even better.
